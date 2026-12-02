@@ -9,10 +9,10 @@ on:
 jobs:
   docker:
     permissions:
-      contents: read # checkout repository
-      statuses: write # set the commit status on pull requests
-      packages: write # requested by docker.yaml for ghcr.io pushes
-      id-token: write # requested by docker.yaml for AWS OIDC
+      contents: read
+      statuses: write
+      packages: write
+      id-token: write
     uses: ./.github/workflows/docker.yaml
     with:
       projectDir: tests/docker

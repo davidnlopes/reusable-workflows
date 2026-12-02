@@ -6,7 +6,7 @@ jobs:
   actionlint:
     name: Lint workflows
     permissions:
-      contents: read # checkout repository
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

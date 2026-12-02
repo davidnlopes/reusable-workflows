@@ -12,8 +12,8 @@ jobs:
     name: Labels
     runs-on: ${{ inputs.runsOn }}
     permissions:
-      contents: read # checkout the shared labeler config
-      pull-requests: write # add and remove labels on the PR
+      contents: read
+      pull-requests: write
     env:
       # renovate: datasource=github-release-attachments depName=srvaroa/labeler
       LABELER_VERSION: v1.14.0

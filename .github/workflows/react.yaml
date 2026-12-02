@@ -63,10 +63,10 @@ jobs:
     name: Build and test
     runs-on: ${{ inputs.runsOn }}
     permissions:
-      contents: read # checkout repository
-      pull-requests: read # read PR metadata
-      checks: write # annotate code in PR
-      statuses: write # update commit status
+      contents: read
+      pull-requests: read
+      checks: write
+      statuses: write
     defaults:
       run:
         working-directory: ${{ inputs.projectDir }}

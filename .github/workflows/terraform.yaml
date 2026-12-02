@@ -31,7 +31,7 @@ on:
         default: plan
         description: the type of action to execute in OpenTofu/Terraform (plan/apply/destroy)
         type: string
-      terraformVarsFile: # TODO: support empty vars file
+      terraformVarsFile:
         required: true
         description: the location of the tfvars file, related to the 'terraformProjectDir'
         type: string
@@ -67,8 +67,8 @@ jobs:
     permissions:
       pull-requests: write
       contents: read
-      id-token: write # needed for OIDC login in AWS
-      statuses: write # needed for setting the status of the PR
+      id-token: write
+      statuses: write
     defaults:
       run:
         shell: bash
@@ -103,7 +103,6 @@ jobs:
           repository: davidnlopes/reusable-workflows
           path: actions
 
-      # The Terraform wrapper is a Node script; self-hosted runners ship without Node
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:

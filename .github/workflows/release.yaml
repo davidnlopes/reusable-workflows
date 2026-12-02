@@ -27,7 +27,6 @@ jobs:
           permission-issues: write
           permission-pull-requests: write
 
-      # The v* tag ruleset only lets the release app bypass it, and git push uses the credentials checkout persists.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

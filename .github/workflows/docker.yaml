@@ -79,10 +79,10 @@ jobs:
     name: Docker Bake
     runs-on: ${{ inputs.runsOn }}
     permissions:
-      contents: read # checkout repository
-      statuses: write # set the commit status on pull requests
-      packages: write # push images to ghcr.io with GITHUB_TOKEN
-      id-token: write # assume awsRoleArn with GitHub OIDC
+      contents: read
+      statuses: write
+      packages: write
+      id-token: write
     defaults:
       run:
         working-directory: ${{ inputs.projectDir }}
@@ -115,7 +115,6 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Bake lets an empty VERSION override the variable's default, so export it only when set.
           if [ -n "$INPUT_VERSION" ]; then
             echo "VERSION=$INPUT_VERSION" >> "$GITHUB_ENV"
             export VERSION="$INPUT_VERSION"
@@ -193,8 +192,6 @@ jobs:
           aws-region: ${{ steps.settings.outputs.aws-region }}
           role-session-name: docker-bake
 
-      # On an ECR host, the login action takes AWS credentials from the environment when
-      # username and password are empty.
       - name: Log in to the registry
         if: inputs.registry != ''
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
