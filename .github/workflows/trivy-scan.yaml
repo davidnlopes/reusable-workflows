@@ -38,13 +38,12 @@ jobs:
     runs-on: ${{ inputs.runsOn }}
     permissions:
       contents: read
-      pull-requests: write # needed for PR comments
+      pull-requests: write
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          # A pull_request checkout is the test merge commit; depth 2 also fetches its first parent, the base branch tip.
           fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
 
       - name: Install Trivy
@@ -91,7 +90,6 @@ jobs:
         run: |
           ARGS=""
 
-          # Trivy reads only .trivyignore by default, and only .trivyignore.yaml can scope an ignore rule to paths.
           if [ -z "$IGNORE_FILE" ]; then
             IGNORE_FILE=.trivyignore
             if [ -f .trivyignore.yaml ]; then
@@ -136,7 +134,6 @@ jobs:
         id: trivy-base
         if: steps.base.outputs.dir != ''
         continue-on-error: true
-        # Runs from the head workspace so that the head's ignore file applies to both scans.
         run: |
           trivy fs \
             --format json \
@@ -153,8 +150,6 @@ jobs:
           BASE_SKIPPED: ${{ steps.trivy-base.outcome == 'skipped' || steps.trivy-base.outcome == '' }}
         run: |
           cat > "$RUNNER_TEMP/trivy-diff.jq" <<'EOF'
-          # A head finding is new when the base has fewer findings with the same key. Keys leave out package versions
-          # and line numbers, so bumping a still-vulnerable package or moving code does not count as new.
           $head[0] as $head | $base[0] as $base |
           def kinds: ["Vulnerabilities", "Secrets", "Misconfigurations"];
           def fkey($target; $kind):
@@ -195,7 +190,6 @@ jobs:
           jq .new "$RUNNER_TEMP/trivy-split.json" > trivy-new.json
           jq .existing "$RUNNER_TEMP/trivy-split.json" > trivy-existing.json
 
-          # An empty config stops trivy convert from loading a trivy.yaml from the scanned repository.
           : > "$RUNNER_TEMP/trivy-convert.yaml"
           render() {
             trivy convert --quiet --config "$RUNNER_TEMP/trivy-convert.yaml" --table-mode detailed --format table --output "$2" "$1"
@@ -239,7 +233,6 @@ jobs:
           EXISTING_DETAIL: ${{ steps.findings.outputs.existing-detail }}
           TRIVY_VERSION: ${{ inputs.trivyVersion }}
         run: |
-          # GitHub rejects comments over 65536 characters.
           excerpt() {
             echo '```'
             awk -v max="$2" '{ n += length($0) + 1; if (n > max) { print "... truncated, see the trivy-scan-results artifact"; exit } print }' "$1"
