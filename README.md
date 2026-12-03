@@ -138,6 +138,14 @@ jobs:
     uses: davidnlopes/reusable-workflows/.github/workflows/labeler.yaml@v1
 ```
 
+Quality gates run one job that calls `task --output prefixed quality:gates`, or `make quality-gates` when the repository has no Taskfile. Each repository defines that task with `deps` on the tasks its `quality.md` names. The job checks out submodules and installs Task, Go, Node.js, and Python:
+
+```yaml
+jobs:
+  quality-gates:
+    uses: davidnlopes/reusable-workflows/.github/workflows/quality-gates.yaml@v1
+```
+
 Trivy reads ignore rules from `.trivyignore.yaml` when the file exists, and otherwise from `.trivyignore`. Only `.trivyignore.yaml` can limit a rule to some paths. On a `pull_request` event, Trivy also scans the base branch, and the check fails only on findings that the base branch does not have. A version bump of a package that is still vulnerable counts as new only when it adds an advisory. The PR comment lists the base branch's findings separately. Other events fail on every finding.
 
 ### Set up AWS access

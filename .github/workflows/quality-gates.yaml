@@ -1,0 +1,67 @@
+on:
+  workflow_call:
+    inputs:
+      runsOn:
+        required: false
+        type: string
+        default: homelab-prod-dind
+        description: runner label for the job, for example the name of a self-hosted runner scale set
+      goVersion:
+        required: false
+        type: string
+        default: ""
+        description: Go version to install. If empty, the version comes from go.mod when the repository has one.
+      nodeVersion:
+        required: false
+        type: string
+        default: "22"
+        description: Node.js version to install
+      pythonVersion:
+        required: false
+        type: string
+        default: "3.12"
+        description: Python version to install
+
+jobs:
+  quality-gates:
+    name: Quality gates
+    runs-on: ${{ inputs.runsOn }}
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: true
+
+      - name: Checkout reusable-workflows repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: davidnlopes/reusable-workflows
+          path: actions
+
+      - name: Install tools
+        uses: ./actions/.github/actions/install-common-tools
+        with:
+          goVersion: ${{ inputs.goVersion }}
+          goVersionFile: ${{ inputs.goVersion == '' && hashFiles('go.mod') != '' && 'go.mod' || '' }}
+          pythonVersion: ${{ inputs.pythonVersion }}
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: ${{ inputs.nodeVersion }}
+
+      - name: Install Task
+        uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+        with:
+          version: 3.54.0
+
+      - name: Run quality gates with Task
+        if: ${{ hashFiles('Taskfile.yml', 'Taskfile.yaml') != '' }}
+        run: task --output prefixed quality:gates
+
+      - name: Run quality gates with Make
+        if: ${{ hashFiles('Taskfile.yml', 'Taskfile.yaml') == '' }}
+        run: make quality-gates
