@@ -2,6 +2,10 @@ name: Quality gates
 on:
   pull_request:
 
+concurrency:
+  group: ${{ github.ref }}-pr-quality-gates
+  cancel-in-progress: true
+
 jobs:
   quality-gates:
     name: Quality Gate

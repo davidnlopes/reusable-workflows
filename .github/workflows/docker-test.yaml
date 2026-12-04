@@ -6,6 +6,10 @@ on:
       - .github/workflows/docker-test.yaml
       - tests/docker/**
 
+concurrency:
+  group: ${{ github.ref }}-pr-docker-test
+  cancel-in-progress: true
+
 jobs:
   docker:
     permissions:
