@@ -80,7 +80,6 @@ All third-party actions are pinned by SHA with version comment:
 
 ```yaml
 - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6
-- uses: codecov/codecov-action@ad3126e916f78f00edff4ed0317cf185271ccc2d # v5
 ```
 
 Reference: `.github/workflows/golang.yaml:49`
@@ -134,9 +133,6 @@ on:
       ignoreErrors:
         type: boolean
         default: false
-    secrets:
-      CODECOV_TOKEN:
-        required: false
 ```
 
 Reference: `.github/workflows/golang.yaml:4-30`

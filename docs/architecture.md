@@ -60,8 +60,7 @@ Reusable Workflow
         │
         └──► Post results
              ├──► GitHub Status API (PR checks)
-             ├──► PR Comments (plans, scan results)
-             └──► External Services (Codecov)
+             └──► PR Comments (plans, scan results)
 ```
 
 ## External Dependencies
@@ -69,7 +68,6 @@ Reusable Workflow
 | Service | Integration | Used By |
 |---------|-------------|---------|
 | AWS | OIDC authentication for ECR and Terraform | docker.yaml, terraform.yaml |
-| Codecov | Coverage reporting | golang.yaml, python.yaml |
 | GitHub API | Status checks and PR comments | All PR workflows |
 
 ## Key Architectural Decisions

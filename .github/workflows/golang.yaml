@@ -39,9 +39,6 @@ on:
         type: boolean
         default: true
         description: whether or not to check out the repository's Git submodules
-    secrets:
-      CODECOV_TOKEN:
-        required: false
 env:
   CHECK_NAME: Golang CI
 
@@ -97,16 +94,6 @@ jobs:
 
       - name: Test
         run: ${{ inputs.testCommand }}
-
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
-        if: ${{ env.CODECOV_TOKEN != '' }}
-        name: Upload coverage to Codecov
-        with:
-          fail_ci_if_error: false
-          verbose: true
-          directory: ${{ inputs.golangProjectDir }}
-        env:
-          CODECOV_TOKEN: "${{ secrets.CODECOV_TOKEN }}"
 
       - name: Set status success
         if: ${{ (success() || inputs.IgnoreErrors == true) && (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') }}
