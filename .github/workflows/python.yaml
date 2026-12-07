@@ -25,9 +25,6 @@ on:
         type: string
         default: ""
         description: the CLI command to run the unit-tests
-    secrets:
-      CODECOV_TOKEN:
-        required: true
 env:
   CHECK_NAME: Python CI
 
@@ -73,23 +70,6 @@ jobs:
       - name: Run tests
         if: ${{ inputs.testsCommand != '' }}
         run: ${{ inputs.testsCommand }}
-
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
-        name: Upload coverage to Codecov
-        with:
-          fail_ci_if_error: false
-          verbose: true
-        env:
-          CODECOV_TOKEN: "${{ secrets.CODECOV_TOKEN }}"
-
-      - uses: codecov/test-results-action@0fa95f0e1eeaafde2c782583b36b28ad0d8c77d3 # v1
-        name: Upload test results to Codecov
-        with:
-          fail_ci_if_error: false
-          verbose: true
-          flags: python${{ inputs.pythonVersion }}
-        env:
-          CODECOV_TOKEN: "${{ secrets.CODECOV_TOKEN }}"
 
       - name: Set status success
         if: ${{ (success() || inputs.IgnoreErrors == true) && (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') }}

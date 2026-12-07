@@ -51,9 +51,6 @@ on:
         type: boolean
         default: false
         description: whether or not to ignore errors
-    secrets:
-      CODECOV_TOKEN:
-        required: true
 
 env:
   CHECK_NAME: React CI
@@ -121,15 +118,6 @@ jobs:
       - name: Build
         if: inputs.buildCommand != ''
         run: ${{ inputs.buildCommand }}
-
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
-        with:
-          fail_ci_if_error: false
-          verbose: true
-          directory: ${{ inputs.projectDir }}
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
       - name: Set status success
         if: ${{ (success() || inputs.ignoreErrors == true) && (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') }}

@@ -8,9 +8,9 @@ Each workflow uses the `workflow_call` trigger. Workflows that run on pull reque
 
 | Workflow | What it does | Secrets |
 | --- | --- | --- |
-| `golang.yaml` | Runs your build and test commands, then uploads coverage to Codecov | `CODECOV_TOKEN` (optional) |
-| `python.yaml` | Runs your setup and test commands, then uploads coverage to Codecov | `CODECOV_TOKEN` |
-| `react.yaml` | Installs dependencies with npm, pnpm, or Yarn, then lints, tests, builds, and uploads coverage | `CODECOV_TOKEN` |
+| `golang.yaml` | Runs your build and test commands | None |
+| `python.yaml` | Runs your setup and test commands | None |
+| `react.yaml` | Installs dependencies with npm, pnpm, or Yarn, then lints, tests, and builds | None |
 | `terraform.yaml` | Formats, validates, and runs `plan`, `apply`, or `destroy` with Terraform or OpenTofu, and comments the results on the PR | None, uses AWS OIDC |
 | `docker.yaml` | Builds the targets of your `docker-bake.hcl` with Docker Buildx Bake, and pushes them to a registry when asked | `REGISTRY_PASSWORD` (optional), or AWS OIDC for Amazon ECR |
 | `trivy-scan.yaml` | Scans the repository with Trivy and comments the findings on the PR | None |
@@ -35,8 +35,6 @@ jobs:
     with:
       buildCommand: go build ./...
       testCommand: go test -coverprofile=coverage.out ./...
-    secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 ```
 
 ### Pick a version
@@ -64,8 +62,6 @@ jobs:
     with:
       setupCommand: pip install -e .[dev]
       testsCommand: pytest --cov
-    secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 ```
 
 Terraform plan:
