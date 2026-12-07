@@ -32,7 +32,7 @@ renovate.json            # Renovate configuration
 
 ## Naming Conventions
 
-**Workflow files:** Lowercase with hyphens (e.g., `docker-test.yaml`, `semantic-pr.yaml`)
+**Workflow files:** Lowercase with hyphens (e.g., `quality-gates.yaml`, `semantic-pr.yaml`)
 
 **Job names:** Descriptive titles (e.g., "Build and test", "Unit tests", "Docker Build")
 
