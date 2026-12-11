@@ -144,10 +144,7 @@ Trivy reads ignore rules from `.trivyignore.yaml` when the file exists, and othe
 
 | Topic | Document | Read it when |
 | --- | --- | --- |
-| Architecture | [`docs/architecture.md`](docs/architecture.md) | You want to know how the workflows, the shared action, and external services fit together |
 | Domain | [`docs/domain.md`](docs/domain.md) | You meet an unfamiliar term or need the rules every workflow follows |
-| Patterns | [`docs/patterns.md`](docs/patterns.md) | You add or change a workflow |
-| Development | [`docs/development.md`](docs/development.md) | You test a change, open a PR, or want to know how releases work |
 
 ## Development
 
@@ -157,4 +154,4 @@ There is nothing to build or install locally. To test a change, push a branch an
 uses: davidnlopes/reusable-workflows/.github/workflows/golang.yaml@your-branch
 ```
 
-Open the PR with a conventional commit title and exactly one `major`, `minor`, or `patch` label. Merging to `main` publishes a release. See [`docs/development.md`](docs/development.md) for the full process.
+Open the PR with a conventional commit title and exactly one `major`, `minor`, or `patch` label. Merging to `main` publishes a release.
