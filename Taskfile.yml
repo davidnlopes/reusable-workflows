@@ -5,7 +5,7 @@ includes:
 
 tasks:
   quality:gates:
-    desc: Run every deterministic gate in quality.md
+    desc: Run every deterministic gate in QUALITY.md
     deps:
       - lint:yaml
       - lint:actions
