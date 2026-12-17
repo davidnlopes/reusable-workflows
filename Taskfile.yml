@@ -9,3 +9,5 @@ tasks:
     deps:
       - lint:yaml
       - lint:actions
+      - lint:ast-grep
+      - lint:ast-grep-test

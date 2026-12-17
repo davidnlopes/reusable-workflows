@@ -9,6 +9,7 @@ Every gate blocks.
 | Name | Command | Purpose |
 | --- | --- | --- |
 | YAML and workflows | `task lint:yaml lint:actions` | Every tracked YAML file, the composite action included, passes `yamllint --strict`, and every workflow passes `actionlint`. |
+| Comments | `task lint:ast-grep` and `task lint:ast-grep-test` | No YAML or HCL file keeps a comment written for people, only comments a tool reads, and the rules' own tests pass. |
 
 ## Judgment gates
 

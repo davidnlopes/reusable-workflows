@@ -1,0 +1,8 @@
+id: no-people-comments-hcl
+language: hcl
+severity: error
+message: Comment is written for people, not read by a tool
+rule:
+  kind: comment
+  not:
+    regex: '^#\s*renovate:'
