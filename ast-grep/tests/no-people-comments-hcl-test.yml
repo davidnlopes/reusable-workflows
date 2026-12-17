@@ -1,0 +1,6 @@
+id: no-people-comments-hcl
+valid:
+  - "# renovate: datasource=docker depName=busybox\nvariable \"BUSYBOX\" {}\n"
+invalid:
+  - "# The image every platform builds.\ntarget \"default\" {}\n"
+  - "variable \"a\" {\n  # why\n  default = 1\n}\n"
