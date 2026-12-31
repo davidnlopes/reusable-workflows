@@ -58,7 +58,7 @@ env:
 jobs:
   react:
     name: Build and test
-    runs-on: ${{ inputs.runsOn }}
+    runs-on: ${{ startsWith(inputs.runsOn, '[') && fromJSON(inputs.runsOn) || inputs.runsOn }}
     permissions:
       contents: read
       pull-requests: read

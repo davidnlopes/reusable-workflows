@@ -63,7 +63,7 @@ on:
 jobs:
   terraform:
     name: ${{ inputs.terraformAction }}
-    runs-on: ${{ inputs.runsOn }}
+    runs-on: ${{ startsWith(inputs.runsOn, '[') && fromJSON(inputs.runsOn) || inputs.runsOn }}
     permissions:
       pull-requests: write
       contents: read
