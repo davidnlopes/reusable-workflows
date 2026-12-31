@@ -77,7 +77,7 @@ env:
 jobs:
   docker:
     name: Docker Bake
-    runs-on: ${{ inputs.runsOn }}
+    runs-on: ${{ startsWith(inputs.runsOn, '[') && fromJSON(inputs.runsOn) || inputs.runsOn }}
     permissions:
       contents: read
       statuses: write

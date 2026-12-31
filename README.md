@@ -49,7 +49,7 @@ Every release is tagged three ways:
 
 - `ignoreErrors` reports success even when the checks fail. Use it to roll out a new check without blocking PRs.
 - A directory input, such as `golangProjectDir`, `terraformProjectDir`, or `projectDir`, runs the workflow in a subdirectory of a monorepo.
-- `runsOn` picks the runner, and defaults to `ubuntu-latest`. Set it to run on a self-hosted runner.
+- `runsOn` picks the runner, and defaults to `ubuntu-latest`. Set it to one label, or to a JSON array of labels such as `'["self-hosted", "linux"]'`, to run on a self-hosted runner.
 
 ### Examples
 
